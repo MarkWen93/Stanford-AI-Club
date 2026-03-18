@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第一批90后已经36岁了，他们如今都过得怎么样？</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+:root{
+  --bg:#05070a;--bg2:#090c10;--bg3:#0e1318;
+  --b1:rgba(255,255,255,.07);--b2:rgba(255,255,255,.12);
+  --t1:#c8dce8;--t2:#6890a8;--t3:#405870;--t4:#243850;
+  --teal:#1db880;--gold:#d09820;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--t1);font-family:'Noto Sans SC',sans-serif;font-weight:300;font-size:14px}
+
+/* ─ INTRO ─ */
+#intro{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .6s ease}
+#intro.hiding{opacity:0;pointer-events:none}
+#ibox{max-width:560px;width:100%;text-align:center}
+.itag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);letter-spacing:.18em;text-transform:uppercase;margin-bottom:24px}
+#ibox h1{font-family:'Noto Serif SC',serif;font-size:clamp(22px,4.5vw,34px);font-weight:300;color:#ddeaf6;line-height:1.35;margin-bottom:6px}
+#ibox h1 em{color:var(--gold);font-style:normal}
+.isub{font-size:14px;color:var(--t2);line-height:2.0;margin-bottom:26px}
+.ifacts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:28px;text-align:left}
+.ifact{background:var(--bg3);border:1px solid var(--b2);border-radius:4px;padding:13px 16px}
+.ifact .v{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--teal)}
+.ifact .l{font-size:13px;color:var(--t2);margin-top:3px}
+.ifact .s{font-size:11px;color:var(--t4);margin-top:3px;font-style:italic}
+#startBtn{padding:13px 44px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--teal);color:var(--bg);border:none;border-radius:3px;cursor:pointer;font-weight:500;transition:all .15s}
+#startBtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+/* ─ HEADER ─ */
+#hdr{padding:11px 22px 9px;border-bottom:1px solid var(--b1);background:rgba(5,7,10,.97);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ht h1{font-family:'Noto Serif SC',serif;font-size:clamp(13px,1.6vw,18px);font-weight:300;color:#d8eaf6;line-height:1.3}
+.ht h1 em{color:var(--gold);font-style:normal}
+.ht .hs{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-top:3px;letter-spacing:.05em}
+#hdr-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#progress-wrap{width:160px;height:3px;background:var(--b1);border-radius:2px;overflow:hidden}
+#progress-bar{height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .04s linear}
+#progress-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);white-space:nowrap}
+#rerunBtn{padding:5px 13px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--t2);border:1px solid var(--b2);border-radius:2px;cursor:pointer;transition:all .15s;display:none}
+#rerunBtn:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ─ LEGEND ─ */
+#leg{padding:8px 22px;background:var(--bg2);border-bottom:1px solid var(--b1);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.li{display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t2)}
+.ld{width:18px;height:9px;border-radius:2px;flex-shrink:0}
+.lsep{width:1px;height:16px;background:var(--b2)}
+.lnote{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);margin-left:auto}
+
+
+/* ─ STAGE LABELS ─ */
+#slrow{height:26px;background:var(--bg3);border-bottom:1px solid var(--b1);position:relative;overflow:hidden}
+#slinner{position:absolute;top:0;bottom:0;display:flex}
+.sl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);display:flex;align-items:center;border-left:1px solid var(--b1);padding-left:4px;overflow:hidden;white-space:nowrap}
+
+/* ─ MAIN ─ */
+#main{display:flex;min-height:calc(100vh - 140px)}
+#cwrap{flex:1;overflow:hidden;padding:0 22px 24px;position:relative}
+canvas#wc{display:block;width:100%;cursor:pointer}
+
+/* ─ SIDE PANEL ─ */
+#sp{width:0;overflow:hidden;transition:width .22s ease;background:var(--bg2);border-left:1px solid var(--b1);flex-shrink:0;position:relative}
+#sp.open{width:430px}
+#spin{width:430px;padding:16px 16px 60px;overflow-y:auto;height:100%;max-height:calc(100vh - 80px)}
+#spin::-webkit-scrollbar{width:3px}
+#spin::-webkit-scrollbar-thumb{background:var(--b2)}
+.ph-name{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:400;color:#ddeaf6;margin-bottom:3px}
+.ph-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t3);margin-bottom:12px;letter-spacing:.03em;line-height:1.85}
+.ph-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}
+.ptag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 8px;border-radius:2px;letter-spacing:.04em;text-transform:uppercase}
+#clos{position:absolute;top:10px;right:12px;font-size:18px;cursor:pointer;color:var(--t3);background:none;border:none;font-family:monospace;line-height:1}
+#clos:hover{color:var(--t1)}
+
+/* fin card */
+.fin-card{background:var(--bg3);border:1px solid var(--b2);border-radius:3px;padding:13px 15px;margin-bottom:12px}
+.fin-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.fin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.fin-item .fl{font-size:11px;color:var(--t3);margin-bottom:2px}
+.fin-item .fv{font-family:'JetBrains Mono',monospace;font-size:17px;color:var(--teal)}
+.fin-item .fr{font-size:10px;color:var(--t4);margin-top:2px}
+.fin-rank{margin-top:9px;padding-top:9px;border-top:1px solid var(--b1);font-size:11px;color:var(--t2);line-height:1.9}
+.fin-rank span{color:var(--teal);font-family:'JetBrains Mono',monospace}
+
+/* prob chain */
+.prob-chain{background:var(--bg3);border:1px solid var(--b2);border-radius:3px;padding:12px 14px;margin-bottom:12px}
+.prob-chain-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--t3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.pci{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid var(--b1);font-size:11px}
+.pci:last-child{border-bottom:none}
+.pci-bar{flex-shrink:0;width:42px;padding-top:5px}
+.pci-bar-inner{height:4px;border-radius:2px;background:var(--teal);opacity:.75}
+.pci-label{flex:1;color:var(--t2);line-height:1.5}
+.pci-label strong{color:var(--t1);font-weight:400}
+.pci-pct{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--teal);white-space:nowrap;padding-top:1px}
+
+/* timeline */
+.tli{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--b1)}
+.tli:last-child{border-bottom:none}
+.tlleft{display:flex;flex-direction:column;align-items:center;min-width:38px;flex-shrink:0}
+.tlyr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t2);line-height:1.2}
+.tlage{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t4)}
+.tldot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.tlline{width:1px;flex:1;background:var(--b1);margin-top:3px;min-height:8px}
+.tlbody{flex:1}
+.tlcat{font-size:10px;color:var(--t4);text-transform:uppercase;letter-spacing:.05em;font-family:'JetBrains Mono',monospace;margin-bottom:3px}
+.tltitle{font-size:13px;font-weight:500;color:#c8dce8;margin-bottom:3px;line-height:1.35}
+.tldesc{font-size:11px;color:var(--t2);line-height:1.65}
+.tlprob{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t4);margin-top:4px}
+.tlimpact{font-size:11px;color:#c89030;margin-top:4px;line-height:1.5;padding:4px 8px;background:rgba(200,144,48,.07);border-left:2px solid rgba(200,144,48,.32);border-radius:0 3px 3px 0}
+
+/* stats dashboard — moved to top, clickable filters */
+#bstats{background:var(--bg2);border-bottom:1px solid var(--b1);padding:10px 22px;display:flex;flex-wrap:wrap;gap:6px}
+.bsc{background:var(--bg3);border:1px solid var(--b1);border-radius:4px;padding:9px 13px;flex:1;min-width:90px;cursor:pointer;transition:all .15s;user-select:none}
+.bsc:hover{border-color:var(--t2);background:#121a24}
+.bsc.active{border-color:var(--teal);background:rgba(29,184,128,.10);box-shadow:0 0 0 1px var(--teal) inset}
+.bsc.active .bsl{color:var(--teal)}
+.bsc.active .bsv{color:#fff}
+.bsc-all{min-width:60px;flex:0}
+.bsl{font-size:11px;color:var(--t3);margin-bottom:2px}
+.bsv{font-family:'JetBrains Mono',monospace;font-size:17px;color:var(--teal)}
+.bss{font-size:10px;color:var(--t4);margin-top:2px}
+
+/* tooltip */
+#tt{position:fixed;pointer-events:none;z-index:9999;background:rgba(5,7,10,.98);border:1px solid var(--b2);border-radius:3px;padding:9px 12px;font-size:11px;color:var(--t1);max-width:230px;line-height:1.6;display:none}
+#tt .tn{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;color:#ddeaf6;margin-bottom:3px}
+#tt .tr{color:var(--t2);font-size:11px}
+#tt .tr span{color:var(--t1);font-family:'JetBrains Mono',monospace}
+#tt .tev{font-size:10px;color:#e04030;margin-top:3px}
+#tt .hint{font-size:9px;color:var(--t4);margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+<div id="ibox">
+  <div class="itag">China · Born 1990 · Conditional Probability Simulation</div>
+  <h1>第一批<em>90后</em>已经36岁了</h1>
+  <h1 style="font-size:clamp(14px,2.2vw,22px);color:var(--t2);font-family:'Noto Sans SC';font-weight:300;margin-bottom:20px">他们如今都过得怎么样？</h1>
+  <p class="isub">1000人，同年出生，沿着真实历史概率走出各自的轨迹<br>每一步都是条件概率——前面的选择改变后面的概率宇宙<br>点击任意一行，查看这个人的完整人生档案</p>
+  <div class="ifacts">
+    <div class="ifact"><div class="v">74%</div><div class="l">出生在农村</div><div class="s">第四次人口普查 1990</div></div>
+    <div class="ifact"><div class="v">~20%</div><div class="l">同龄人考上大学</div><div class="s">教育部 2008年高考统计</div></div>
+    <div class="ifact"><div class="v">98万</div><div class="l">2026年全国户均净资产</div><div class="s">CNBS国家资产负债表中心</div></div>
+    <div class="ifact"><div class="v">&lt;1%</div><div class="l">互联网高薪后被裁员</div><div class="s">2018年后大厂裁员潮</div></div>
+  </div>
+  <button id="startBtn">开始模拟 1000人</button>
+</div>
+</div>
+
+<!-- HEADER -->
+<div id="hdr">
+  <div class="ht">
+    <h1>第一批<em>90后</em>已经36岁了，他们如今都过得怎么样？</h1>
+    <div class="hs">1000人 · 1990年出生 · 真实概率模拟 · 点击任意行查看完整档案</div>
+  </div>
+  <div id="hdr-right">
+    <button id="rerunBtn">↺ 重新模拟</button>
+    <div id="progress-wrap"><div id="progress-bar"></div></div>
+    <div id="progress-label">等待开始</div>
+  </div>
+</div>
+
+<!-- STATS DASHBOARD — clickable filters -->
+<div id="bstats">
+  <div class="bsc bsc-all active" data-filter="all"><div class="bsl">全部</div><div class="bsv" id="bs-all">1000</div><div class="bss">点击重置</div></div>
+  <div class="bsc" data-filter="rural"><div class="bsl">农村出身</div><div class="bsv" id="bs-rural">—</div><div class="bss">74%概率</div></div>
+  <div class="bsc" data-filter="urban"><div class="bsl">城市出身</div><div class="bsv" id="bs-urban">—</div><div class="bss">26%概率</div></div>
+  <div class="bsc" data-filter="gk"><div class="bsl">大专及以上</div><div class="bsv" id="bs0">—</div><div class="bss">高考录取</div></div>
+  <div class="bsc" data-filter="ug"><div class="bsl">本科及以上</div><div class="bsv" id="bs1">—</div><div class="bss">四年制大学</div></div>
+  <div class="bsc" data-filter="elite"><div class="bsl">985/211</div><div class="bsv" id="bs2">—</div><div class="bss">精英院校</div></div>
+  <div class="bsc" data-filter="pg"><div class="bsl">研究生/博士</div><div class="bsv" id="bs3">—</div><div class="bss">~3%同龄人</div></div>
+  <div class="bsc" data-filter="internet"><div class="bsl">互联网高薪</div><div class="bsv" id="bs4">—</div><div class="bss">2013–2018红利</div></div>
+  <div class="bsc" data-filter="laidoff"><div class="bsl">被裁员</div><div class="bsv" id="bs5">—</div><div class="bss">2019–2022</div></div>
+  <div class="bsc" data-filter="house"><div class="bsl">买了房</div><div class="bsv" id="bs6">—</div><div class="bss">婚后置产</div></div>
+  <div class="bsc" data-filter="underwater"><div class="bsl">房贷负资产</div><div class="bsv" id="bs7">—</div><div class="bss">三四线暴跌</div></div>
+  <div class="bsc" data-filter="married"><div class="bsl">结婚</div><div class="bsv" id="bs8">—</div><div class="bss">90后~65%</div></div>
+  <div class="bsc" data-filter="divorced"><div class="bsl">离婚</div><div class="bsv" id="bs9">—</div><div class="bss">已婚~25%</div></div>
+  <div class="bsc" data-filter="dead"><div class="bsl">已离世</div><div class="bsv" id="bs-dead">—</div><div class="bss">疾病/意外</div></div>
+</div>
+
+<!-- LEGEND -->
+<div id="leg">
+  <div class="li"><div class="ld" style="background:#1db880"></div>童年</div>
+  <div class="li"><div class="ld" style="background:#2878d0"></div>普通求学</div>
+  <div class="li"><div class="ld" style="background:#8050e0"></div>重点学校</div>
+  <div class="li"><div class="ld" style="background:#18a0e0"></div>大学</div>
+  <div class="li"><div class="ld" style="background:#14a898"></div>研究生/博士</div>
+  <div class="li"><div class="ld" style="background:#1870c8"></div>出国留学</div>
+  <div class="li"><div class="ld" style="background:#e09020"></div>工作/务工</div>
+  <div class="li"><div class="ld" style="background:#d04090"></div>成家育儿</div>
+  <div class="li"><div class="ld" style="background:#40a8d0"></div>互联网高薪</div>
+  <div class="li"><div class="ld" style="background:#40b058"></div>自媒体/直播</div>
+  <div class="li"><div class="ld" style="background:#e03030"></div>危机/裁员/疾病</div>
+  <div class="li"><div class="ld" style="background:#2c3d54"></div>离世</div>
+  <div class="lsep"></div>
+  <div class="li"><div class="ld" style="background:rgba(180,50,24,.35);border:1px solid rgba(180,50,24,.55)"></div>历史事件</div>
+  <div class="lnote">点击任意行 → 完整档案 + 概率链 + 财务</div>
+</div>
+
+
+<!-- STAGE LABELS -->
+<div id="slrow"><div id="slinner"></div></div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="cwrap"><canvas id="wc"></canvas></div>
+  <div id="sp">
+    <div id="spin">
+      <button id="clos">×</button>
+      <div class="ph-name" id="pName"></div>
+      <div class="ph-meta" id="pMeta"></div>
+      <div class="ph-tags" id="pTags"></div>
+      <div id="pFin"></div>
+      <div id="pChain"></div>
+      <div id="pTl"></div>
+    </div>
+  </div>
+</div>
+
+
+<div id="tt"></div>
+
+<script>
+const TOTAL=36, LWpx=90, N=1000, RH=9, RG=2;
+
+const STAGES=[
+  {name:'童年',s:0,e:6},{name:'小学',s:6,e:12},{name:'初中',s:12,e:15},
+  {name:'高中',s:15,e:18},{name:'大学/职校',s:18,e:22},{name:'研究生',s:22,e:25},
+  {name:'初入社会',s:25,e:30},{name:'成家立业',s:30,e:36}
+];
+
+const GEO={
+  '北京':{
+    keyPs:['中关村第一小学','北京实验二小','人大附小','史家胡同小学','北京第二实验小学'],
+    normPs:['海淀区第五小学','朝阳区实验小学','西城区黄城根小学','东城区和平里第四小学'],
+    keyJs:['人大附中初中部','北京四中初中部','北京八中','北师大实验中学初中部','清华附中初中部'],
+    normJs:['海淀区第二中学','西城区第一五九中学','朝阳区日坛中学'],
+    keyHs:['中国人民大学附属中学','北京市第四中学','北师大附属实验中学','北京大学附属中学','北京市十一学校','清华大学附属中学'],
+    normHs:['北京市第五十中学','北京市第八十中学','北京市第一〇一中学','朝阳区第二高级中学'],
+    top985:['北京大学','清华大学','中国人民大学','北京师范大学','北京航空航天大学'],
+    u985:['北京理工大学','中央财经大学','对外经济贸易大学','北京邮电大学','北京交通大学'],
+    uNorm:['首都师范大学','北京工业大学','首都经济贸易大学','北京联合大学'],
+    uSpec:['北京信息职业技术学院','北京财贸职业学院'],
+    internet:['字节跳动（抖音/今日头条）','美团','百度','滴滴出行','京东','小米','快手','网易游戏','拼多多（北京）'],
+    trad:['中国建筑集团','中信证券','中国银行总行','央视（CCTV）','国家电网','中国航天科工'],
+    sme:['中关村某科技创业公司','朝阳区某广告公司','北京某文化传媒公司'],
+    tier:1,peak:90000,p26:82000
+  },
+  '上海':{
+    keyPs:['上海市实验小学','复旦附小','交通大学附属小学','华东师范大学第一附属小学','静安区教育学院附属学校'],
+    normPs:['黄浦区第一中心小学','浦东新区陆家嘴小学','徐汇区汇师小学','长宁区天山第一小学'],
+    keyJs:['复旦附中初中部','建平中学初中部','华师大第一附中','交大附中初中部','格致中学初中部'],
+    normJs:['上海市第五十四中学','浦东新区第一中学','徐汇区第二中学'],
+    keyHs:['复旦大学附属中学','华东师范大学第二附属中学','上海中学','交通大学附属中学','格致中学','同济大学附属中学'],
+    normHs:['上海市第八中学','浦东新区建平中学','徐汇高级中学','宝山区第一中学'],
+    top985:['复旦大学','上海交通大学','同济大学','华东师范大学'],
+    u985:['上海财经大学','东华大学','上海外国语大学','华东政法大学'],
+    uNorm:['上海大学','上海师范大学','上海理工大学','上海工程技术大学'],
+    uSpec:['上海电子信息职业技术学院','上海商学院','上海工商职业技术学院'],
+    internet:['阿里巴巴（上海）','腾讯（上海）','拼多多','携程','B站','饿了么','网易（上海）'],
+    trad:['上海汽车集团','交通银行总行','浦发银行','上港集团','上海电气'],
+    sme:['徐汇区某金融科技公司','浦东新区某互联网创业公司','外资咨询公司（上海）'],
+    tier:1,peak:85000,p26:75000
+  },
+  '广州':{
+    keyPs:['越秀区铁一小学','华南师范大学附属小学','广东实验小学','执信路小学','天府路小学'],
+    normPs:['天河区冼村小学','越秀区东山小学','荔湾区西关实验小学'],
+    keyJs:['广东实验中学初中部','华南师大附中初中部','广州市第六中学初中部','培正中学','执信中学初中部'],
+    normJs:['天河区第一中学','越秀区第二中学','海珠区实验中学'],
+    keyHs:['华南师范大学附属中学','广东实验中学','广州市执信中学','广州市第六中学','培正中学','广雅中学'],
+    normHs:['广州市第四十七中学','天河区第一中学','荔湾区第四中学'],
+    top985:['中山大学','华南理工大学'],
+    u985:['暨南大学','华南师范大学','广州中医药大学'],
+    uNorm:['广州大学','广东工业大学','广东外语外贸大学','广州医科大学'],
+    uSpec:['广州番禺职业技术学院','广东交通职业技术学院'],
+    internet:['腾讯（广州）','网易游戏（广州）','VIVO','OPPO','欢聚集团（YY直播）'],
+    trad:['广州汽车集团','广发证券','广州港集团','南方航空','广州地铁'],
+    sme:['天河区某电商运营公司','广州某服装贸易公司','某广告创意公司'],
+    tier:1,peak:45000,p26:38000
+  },
+  '深圳':{
+    keyPs:['南山外国语学校（小学部）','深圳实验学校小学部','福田区荔园小学','宝安区新安第一小学'],
+    normPs:['盐田区外国语小学','坪山区实验学校','龙华区景龙小学'],
+    keyJs:['深圳实验学校中学部','南山外国语学校中学部','深圳中学初中部','深圳市第二高级中学初中部'],
+    normJs:['福田区园岭中学','宝安区新安中学','龙岗区第三中学'],
+    keyHs:['深圳中学','深圳市高级中学','南山中学','宝安中学','深圳市实验中学'],
+    normHs:['深圳市翠园中学','福田区红岭中学','盐田高级中学'],
+    top985:['哈尔滨工业大学（深圳）','北京大学汇丰商学院'],
+    u985:['南方科技大学'],
+    uNorm:['深圳大学','深圳职业技术学院'],
+    uSpec:['深圳信息职业技术学院'],
+    internet:['腾讯','华为','大疆','比亚迪科技部门','TCL','迈瑞医疗','平安科技'],
+    trad:['招商银行','平安保险','招商局集团','华润集团','中国平安'],
+    sme:['南山区某科技创业公司','前海某金融科技公司','深圳某跨境电商公司'],
+    tier:1,peak:75000,p26:62000
+  },
+  '成都':{
+    keyPs:['成都市泡桐树小学','成都实验小学','川师大附属实验小学','盐道街小学','草堂小学'],
+    normPs:['武侯区第一小学','锦江区书院街小学','成华区外国语实验小学'],
+    keyJs:['成都七中初中部','石室中学初中部','树德中学初中部','四川大学附属中学','成都外国语学校'],
+    normJs:['成都市第三中学','武侯区第五中学','锦江区第二中学'],
+    keyHs:['成都市第七中学','石室中学','成都市树德中学','成都实验外国语学校','棠湖中学'],
+    normHs:['成都市第十八中学','锦江区第一中学','武侯高级中学'],
+    top985:['四川大学','电子科技大学'],
+    u985:['西南交通大学','西南财经大学','四川农业大学'],
+    uNorm:['成都理工大学','西南民族大学','四川师范大学','成都中医药大学'],
+    uSpec:['四川职业技术学院','成都纺织高等专科学校'],
+    internet:['字节跳动（成都）','腾讯（成都）','美团（成都）','顺丰科技（成都）'],
+    trad:['成都银行','航天科技（成都）','五粮液集团','成飞集成','四川能投'],
+    sme:['天府新区某科创企业','成都某新媒体公司','成都某游戏工作室'],
+    tier:2,peak:22000,p26:17000
+  },
+  '武汉':{
+    keyPs:['武汉大学附属小学','华中师范大学附属小学','武汉市育才小学','武汉市珞珈山小学'],
+    normPs:['洪山区第二小学','武昌区机关第一小学','汉阳区第二小学'],
+    keyJs:['武汉外国语学校初中部','华中师大一附中初中部','武汉二中广雅中学','武汉市第十一中学初中部'],
+    normJs:['武汉市洪山中学','武昌实验中学初中部','汉阳区第三中学'],
+    keyHs:['华中师范大学第一附属中学','武汉市第二中学','武汉外国语学校','武汉大学附属中学','武钢三中','武汉市第十一中学'],
+    normHs:['武汉市第三十中学','洪山高级中学','汉阳区第一中学'],
+    top985:['武汉大学','华中科技大学'],
+    u985:['华中师范大学','华中农业大学','武汉理工大学','中南财经政法大学','中国地质大学（武汉）'],
+    uNorm:['湖北大学','武汉科技大学','武汉工程大学'],
+    uSpec:['武汉职业技术学院','武汉铁路职业技术学院'],
+    internet:['斗鱼直播','京东（武汉）','华为（武汉研发中心）','小米（武汉）'],
+    trad:['武汉钢铁','武汉重工','湖北银行','武汉地铁','中铁大桥局'],
+    sme:['光谷某创业公司','武汉某教育机构','武汉某新零售公司'],
+    tier:2,peak:18000,p26:13500
+  },
+  '南京':{
+    keyPs:['南京市琅琊路小学','南师大附属小学','南京市力学小学','东南大学附属小学','拉萨路小学'],
+    normPs:['鼓楼区第三小学','玄武区第二小学','秦淮区朝天宫小学'],
+    keyJs:['南师大附中初中部','金陵中学初中部','南京外国语学校','东南大学附属中学'],
+    normJs:['南京市第二十九中学','鼓楼区第十三中学','玄武区第五中学'],
+    keyHs:['南京师范大学附属中学','金陵中学','南京外国语学校','南京市第一中学','东南大学附属高中'],
+    normHs:['南京市第二十九中学','栖霞区第一中学','江宁高级中学'],
+    top985:['南京大学','东南大学'],
+    u985:['南京航空航天大学','南京理工大学','河海大学','南京师范大学'],
+    uNorm:['南京工业大学','南京邮电大学','南京财经大学','南京中医药大学'],
+    uSpec:['南京信息职业技术学院','南京旅游职业学院'],
+    internet:['途牛旅游','华为（南京研发）','南京软件谷某公司'],
+    trad:['中国电子科技集团','南瑞集团','南京钢铁','江苏银行'],
+    sme:['南京某医疗器械公司','雨花台区某电商','南京某文化科技公司'],
+    tier:2,peak:28000,p26:20000
+  },
+  '杭州':{
+    keyPs:['杭州市天长小学','浙江大学附属小学','杭州市行知小学','杭州文澜小学','安吉路小学'],
+    normPs:['西湖区第一小学','拱墅区大关小学','江干区第二小学'],
+    keyJs:['杭州外国语学校初中部','浙大附中初中部','杭州第二中学初中部','杭州高级中学初中部'],
+    normJs:['杭州市建兰中学','西湖区第三中学','拱墅区第五中学'],
+    keyHs:['杭州第二中学','浙江大学附属中学','杭州外国语学校','杭州高级中学','学军中学'],
+    normHs:['余杭高级中学','萧山区第十一高级中学','滨江高级中学'],
+    top985:['浙江大学'],
+    u985:['浙江工业大学','宁波大学'],
+    uNorm:['浙江工商大学','浙江理工大学','杭州电子科技大学','浙江师范大学'],
+    uSpec:['浙江经贸职业技术学院','杭州职业技术学院'],
+    internet:['阿里巴巴（淘宝/天猫/支付宝）','网易（杭州总部）','海康威视','大华技术'],
+    trad:['浙商银行','杭州银行','万向集团','华立集团'],
+    sme:['滨江区某直播电商公司','余杭区某跨境电商','杭州某新消费品牌'],
+    tier:2,peak:40000,p26:30000
+  },
+  '西安':{
+    keyPs:['西安市铁一路小学','西安交通大学附属小学','陕西师范大学附属小学','西安小学'],
+    normPs:['莲湖区第二小学','碑林区第五小学','雁塔区太白路小学'],
+    keyJs:['西安市铁一中学初中部','西安交通大学附属中学初中部','陕西师大附中初中部','西安高新第一中学'],
+    normJs:['西安市第八十三中学','莲湖区第十六中学','雁塔区第三中学'],
+    keyHs:['西安市第一中学','西安交通大学附属中学','陕西师范大学附属中学','西安高新第一中学','西安市铁一中学'],
+    normHs:['西安市第八十九中学','莲湖区第三中学','雁塔高级中学'],
+    top985:['西安交通大学','西北工业大学'],
+    u985:['西北大学','陕西师范大学','长安大学','西安电子科技大学'],
+    uNorm:['西安工业大学','陕西科技大学','西安财经大学','西安医学院'],
+    uSpec:['陕西职业技术学院','西安航空职业技术学院'],
+    internet:['华为（西安研发）','字节跳动（西安）','小米（西安）','三星半导体（西安工厂）'],
+    trad:['陕西能源集团','西部机场集团','长安银行','陕西建工'],
+    sme:['高新区某创业公司','西咸新区某科技公司','西安某教育机构'],
+    tier:2,peak:16000,p26:12000
+  },
+  '重庆':{
+    keyPs:['重庆市南开小学','西南大学附属小学','重庆市巴蜀小学','重庆市实验小学'],
+    normPs:['渝中区第二小学','江北区第一小学','沙坪坝区第三实验小学'],
+    keyJs:['重庆南开中学初中部','重庆外国语学校初中部','西南大学附属中学','重庆巴蜀中学初中部'],
+    normJs:['渝中区第二十九中学','江北区第三中学','沙坪坝区第七中学'],
+    keyHs:['重庆南开中学','重庆外国语学校','西南大学附属中学','重庆巴蜀中学','重庆第二外国语学校'],
+    normHs:['渝中区第十七中学','江北区大石坝中学','沙坪坝高级中学'],
+    top985:['重庆大学'],
+    u985:['西南大学','西南政法大学'],
+    uNorm:['重庆邮电大学','重庆工商大学','重庆师范大学','重庆医科大学'],
+    uSpec:['重庆城市职业学院','重庆工业职业技术学院'],
+    internet:['腾讯（重庆数据中心）','阿里（重庆）','猪八戒网','小米（重庆工厂）'],
+    trad:['重庆钢铁','长安汽车','重庆银行','三峡集团'],
+    sme:['两江新区某创业公司','重庆某汽车零件公司','重庆某直播基地'],
+    tier:2,peak:14000,p26:10500
+  },
+  '农村_四川':{
+    keyPs:['广安市武胜县鼓匠乡中心小学','凉山州越西县第一小学','内江市威远县中心小学'],
+    normPs:['广安市武胜县脱岗乡小学','凉山州越西县普雄镇小学','巴中市南江县关坝小学','达州市宣汉县龙泉小学'],
+    keyJs:['广安市武胜县实验初级中学','凉山州越西县第一中学初中部','达州市宣汉县第一初中'],
+    normJs:['广安市武胜县脱岗乡初级中学（寄宿制）','凉山州越西县南箐镇九年一贯制学校','巴中市南江县关坝镇初中'],
+    keyHs:['广安市第一高级中学','凉山州越西县第一高中','达州市第一中学'],normHs:['广安市武胜县职业高级中学','凉山州越西县职业中学'],
+    top985:['四川大学','电子科技大学','重庆大学'],u985:['西南交通大学','西南财经大学'],
+    uNorm:['成都理工大学','西南民族大学','四川师范大学'],uSpec:['四川职业技术学院','成都纺织高等专科学校'],
+    internet:['富士康科技集团（成都工厂）','比亚迪汽车（成都生产基地）','德威亚新能源（成都）'],
+    trad:['中建八局（成都项目部）','中铁二局（成都）','在成都从事建筑/餐饮/外卖配送','在重庆务工（汽车配件厂/建筑工地）'],
+    sme:['返乡开农家乐/民宿','县城经营农资/五金小店','抖音直播卖土特产（花椒/腊肉）'],tier:4,peak:4500,p26:2800
+  },
+  '农村_湖南':{
+    keyPs:['邵阳市隆回县金石桥镇中心小学','永州市道县四马桥镇小学','湘西州凤凰县阿拉镇中心小学'],
+    normPs:['邵阳市隆回县荷田乡完全小学','永州市道县濂溪村小学','怀化市麻阳县锦和镇小学'],
+    keyJs:['邵阳市隆回县第一中学初中部','永州市道县实验中学初中部'],normJs:['邵阳市隆回县荷田乡初级中学','湘西州凤凰县阿拉镇九年一贯制学校'],
+    keyHs:['邵阳市第一中学','长沙市第一中学（进城就读）','永州市道县一中'],normHs:['邵阳市隆回县职业中等专业学校','永州市道县职业中学'],
+    top985:['中南大学','湖南大学','国防科技大学'],u985:['湖南师范大学'],
+    uNorm:['长沙理工大学','湖南科技大学','南华大学','湖南农业大学'],uSpec:['湖南外贸职业学院','长沙职业技术学院','湖南铁道职业技术学院'],
+    internet:['富士康科技集团（长沙工厂）','蓝思科技（浏阳工厂）'],
+    trad:['三一重工（长沙工厂普工）','中联重科（麓谷基地）','在广州/深圳富士康/工厂流水线'],
+    sme:['返乡养殖（猪/鱼）','县城经营小餐馆','快手/抖音直播卖干货'],tier:4,peak:4000,p26:2500
+  },
+  '农村_河南':{
+    keyPs:['周口市沈丘县刘湾镇中心小学','信阳市固始县陈淋子镇小学','菏泽市单县李新庄镇中心小学'],
+    normPs:['周口市沈丘县白集镇完全小学','信阳市固始县泉河铺镇小学','邢台市平乡县后马庄小学'],
+    keyJs:['周口市沈丘县第一初级中学','信阳市固始县实验初中'],normJs:['周口市沈丘县白集镇初级中学','信阳市固始县陈淋子镇中学'],
+    keyHs:['郑州市第一中学（进城就读）','周口市沈丘县第一高级中学','信阳高级中学'],normHs:['周口市沈丘县职业技术学校','信阳市固始县职业高中'],
+    top985:['郑州大学（211）','武汉大学','华中科技大学'],u985:['河南大学'],
+    uNorm:['河南师范大学','郑州轻工业大学','河南工业大学','河南财经政法大学'],uSpec:['河南职业技术学院','郑州铁路职业技术学院'],
+    internet:['富士康科技集团（郑州航空港区）','海康威视（郑州）'],
+    trad:['中铁十五局（郑州）','在郑州从事建筑/餐饮','在广州/深圳/东莞制造业打工'],
+    sme:['乡镇经营农资/五金小店','在郑州做网约车司机','快手直播卖农产品（大蒜/红薯）'],tier:4,peak:3500,p26:2200
+  },
+  '农村_安徽':{
+    keyPs:['阜阳市颍上县耿棚镇中心小学','宿州市砀山县良梨镇小学','六安市霍邱县周集镇小学'],
+    normPs:['阜阳市颍上县十八里铺乡完全小学','宿州市砀山县官庄坝镇小学','安庆市太湖县新仓镇小学'],
+    keyJs:['阜阳市颍上县实验初级中学','宿州市砀山县第一初级中学'],normJs:['阜阳市颍上县耿棚镇初级中学','宿州市砀山县官庄坝镇初中'],
+    keyHs:['合肥市第一中学（进城就读）','阜阳市第一高级中学','安庆市第一中学'],normHs:['阜阳市颍上县职业高中','宿州市砀山县职业技术学校'],
+    top985:['中国科学技术大学','合肥工业大学'],u985:['安徽大学'],
+    uNorm:['安徽师范大学','安徽理工大学','安徽医科大学','安徽财经大学'],uSpec:['安徽职业技术学院','合肥通用职业技术学院'],
+    internet:['科大讯飞（合肥）','华为（合肥研发中心）'],
+    trad:['在合肥建筑工地务工','中铁四局（合肥）','在苏州/上海制造业打工（昆山电子厂）'],
+    sme:['返乡发展大棚蔬菜/砀山酥梨','在合肥做外卖配送/网约车','淘宝/拼多多开店'],tier:4,peak:4000,p26:2600
+  },
+  '农村_贵州':{
+    keyPs:['毕节市威宁县草海镇中心小学','黔东南州榕江县古州镇小学','安顺市紫云县火花镇小学'],
+    normPs:['毕节市威宁县迤那镇完全小学（复式班）','黔东南州榕江县寨蒿镇小学','六盘水市水城区海坪镇小学'],
+    keyJs:['毕节市威宁县实验初级中学','黔东南州榕江县第一中学初中部'],normJs:['毕节市威宁县迤那镇初级中学','黔东南州榕江县寨蒿镇九年一贯制学校'],
+    keyHs:['贵阳市第一中学（离家寄宿）','毕节市第一高级中学','黔东南州凯里市第一中学'],normHs:['毕节市威宁县职业技术学校','黔东南州榕江县职业高中'],
+    top985:['贵州大学（211）'],u985:['贵州师范大学'],
+    uNorm:['贵州财经大学','贵州民族大学','贵州理工学院'],uSpec:['贵州职业技术学院','贵州交通职业技术学院'],
+    internet:['贵阳大数据产业（机会极少）','腾讯贵安数据中心（基础运维岗）'],
+    trad:['在贵阳建筑工地务工','在广东/浙江/福建制造业打工（东莞服装厂）','磷化工企业（开阳/瓮安）工人'],
+    sme:['返乡种植烤烟/茶叶（都匀毛尖）','开小摩的/货运三轮','抖音直播带货（苗绣/山货）'],tier:4,peak:3000,p26:1800
+  }
+};
+
+function getCityKey(bp,rural){
+  if(!rural){
+    if(bp.includes('北京'))return'北京';if(bp.includes('上海'))return'上海';
+    if(bp.includes('广州')||bp.includes('广东'))return'广州';if(bp.includes('深圳'))return'深圳';
+    if(bp.includes('成都')||bp.includes('四川'))return'成都';if(bp.includes('武汉')||bp.includes('湖北'))return'武汉';
+    if(bp.includes('南京')||bp.includes('江苏'))return'南京';if(bp.includes('杭州')||bp.includes('浙江'))return'杭州';
+    if(bp.includes('西安')||bp.includes('陕西'))return'西安';if(bp.includes('重庆'))return'重庆';
+    return'成都';
+  }else{
+    if(bp.includes('四川')||bp.includes('凉山'))return'农村_四川';
+    if(bp.includes('湖南')||bp.includes('邵阳')||bp.includes('永州'))return'农村_湖南';
+    if(bp.includes('河南')||bp.includes('周口')||bp.includes('信阳'))return'农村_河南';
+    if(bp.includes('安徽')||bp.includes('阜阳')||bp.includes('宿州'))return'农村_安徽';
+    if(bp.includes('贵州')||bp.includes('广西'))return'农村_贵州';
+    if(bp.includes('湖北')||bp.includes('黄冈'))return'武汉';
+    if(bp.includes('江西')||bp.includes('赣州'))return'农村_湖南';
+    if(bp.includes('山东')||bp.includes('菏泽'))return'农村_河南';
+    if(bp.includes('云南'))return'农村_贵州';
+    if(bp.includes('广东')||bp.includes('湛江'))return'农村_湖南';
+    if(bp.includes('河北'))return'农村_河南';
+    return'农村_四川';
+  }
+}
+
+function getWorkCity(rural,is985,isPg,isPhd,abroad,abroadStay,cityKey,r){
+  if(abroad&&abroadStay)return'海外定居';
+  const t1=['北京','上海','深圳','广州'];
+  const t2=['杭州','成都','武汉','南京','西安','重庆'];
+  if(isPhd||(is985&&r()<.7))return t1[~~(r()*t1.length)];
+  if(is985||isPg)return r()<.5?t1[~~(r()*t1.length)]:t2[~~(r()*t2.length)];
+  const g=GEO[cityKey];
+  if(g&&g.tier===1)return cityKey;
+  if(!rural&&g&&g.tier===2)return r()<.3?t1[~~(r()*t1.length)]:cityKey;
+  if(rural){
+    if(r()<.45)return t1[~~(r()*t1.length)];
+    if(r()<.7)return t2[~~(r()*t2.length)];
+    return'老家县城附近';
+  }
+  return t2[~~(r()*t2.length)];
+}
+
+function getCompany(wc,is985,isPg,isUg,major,internet,r){
+  const g=GEO[wc];
+  if(!g){return wc==='老家县城附近'?'县城某单位/自营小店':wc==='海外定居'?'海外工作':'某制造/服务业企业';}
+  if(internet&&g.internet.length)return g.internet[~~(r()*g.internet.length)];
+  if(is985||isPg)return r()<.55?g.trad[~~(r()*g.trad.length)]:g.internet[~~(r()*g.internet.length)];
+  if(isUg)return r()<.6?g.trad[~~(r()*g.trad.length)]:g.sme[~~(r()*g.sme.length)];
+  return g.sme[~~(r()*g.sme.length)];
+}
+
+const HIST=[
+  {yr:1998,age:8,n:'下岗潮',full:'1998 国企改革·3000万工人下岗',
+   desc:'约3000万国企工人下岗，城市家庭收入骤降。大量农村劳动力涌入城市，留守儿童现象规模化。',
+   ri:'农村父母进城务工，8岁孩子开始留守生活',hR:.22,hU:.55,col:'rgba(180,50,24,.18)'},
+  {yr:2003,age:13,n:'非典',full:'2003 SARS非典',
+   desc:'全国学校停课近半年，初二关键年被打断。农村医疗几近崩溃。',
+   ri:'农村医疗极度匮乏，恐慌加剧',hR:.16,hU:.40,col:'rgba(180,50,24,.15)'},
+  {yr:2008,age:18,n:'金融危机',full:'2008 全球金融危机（高考年）',
+   desc:'2000万农民工返乡，沿海工厂倒闭。18岁正参加高考，就业预期恶化直接影响志愿选择。',
+   ri:'父母失业，部分农村学生放弃录取通知书',hR:.50,hU:.22,col:'rgba(180,50,24,.16)'},
+  {yr:2008,age:18,n:'北京奥运',full:'2008 北京奥运（经济利好年）',
+   desc:'举国振奋，基建投资高峰，城市青年对未来充满信心。是改革开放后最乐观的一年。',
+   ri:'基建务工机会增加，农民工收入阶段性改善',hR:.30,hU:.60,col:'rgba(20,80,180,.12)'},
+  {yr:2010,age:20,n:'房价脱轨',full:'2010–2013 一线房价加速脱轨',
+   desc:'北上广深年涨15%+，大学生月薪3000元。毕业生的买房窗口永久关闭。首付超过10年积蓄。',
+   ri:'农村出身大学生无家庭支援，买房无望',hR:.20,hU:.68,col:'rgba(190,140,30,.12)'},
+  {yr:2014,age:24,n:'大众创业',full:'2014–2016 大众创业万众创新',
+   desc:'国务院鼓励创业，O2O/移动互联网爆发，创业氛围空前。大量90后入局。',
+   ri:'受益者主要是城市受教育者，农村出身资金人脉均不足',hR:.10,hU:.35,col:'rgba(20,150,100,.12)'},
+  {yr:2015,age:25,n:'股灾',full:'2015 A股股灾',
+   desc:'沪指三月腰斩，散户平均亏损超40%。25岁90后首批积蓄进场，首战重创。',
+   ri:'农村出身储蓄少，受冲击较轻',hR:.06,hU:.33,col:'rgba(180,50,24,.14)'},
+  {yr:2017,age:27,n:'互联网红利',full:'2017–2018 互联网高薪巅峰',
+   desc:'字节/美团/拼多多高速扩张，985程序员年薪30–80万。这是互联网最后的黄金时代。',
+   ri:'农村出身的计算机人才迎来历史性窗口，阶层跃升最快通道',hR:.05,hU:.30,col:'rgba(20,150,100,.14)'},
+  {yr:2020,age:30,n:'新冠三年',full:'2020–2022 新冠疫情（三年封控）',
+   desc:'餐饮旅游零售崩溃，教培行业被双减灭绝，2000万个体户注销。互联网大厂开始裁员。',
+   ri:'灵活就业者和个体工商户受冲击最深',hR:.42,hU:.55,col:'rgba(180,50,24,.18)'},
+  {yr:2023,age:33,n:'就业寒冬',full:'2023–2024 青年失业率飙升',
+   desc:'青年失业率超21%，官方停止公布数据。互联网裁员常态化，房地产持续暴雷，35岁危机蔓延至30岁。',
+   ri:'城乡均受冲击，高薪岗位失业者感受落差更大',hR:.28,hU:.52,col:'rgba(180,50,24,.16)'},
+];
+
+const D={
+  sur:'王李张刘陈杨赵黄周吴徐孙胡朱林何郭马罗梁宋郑谢韩唐冯于董萧程曹袁邓许傅沈曾彭吕苏'.split(''),
+  um:'浩然 子轩 梓豪 宇辰 浩宇 子睿 俊杰 宇轩 志远 思远 天宇 博文 晨阳 嘉辉 子涵 泽宇 嘉豪 哲宇 俊豪 天翔 文涛 云飞 嘉宇 子博 宇博 建辉 泽轩 睿博 浩博 子昂'.split(' '),
+  rm:'建军 国强 志强 小龙 大明 建国 志伟 小明 庆阳 建平 永胜 志勇 小虎 国栋 建伟 志军 永强 小超 建华 国华 志成 小刚 庆国 建民 志平 小亮 大龙 志远 永华 建刚'.split(' '),
+  uf:'诗涵 梓萱 梦琪 雨涵 语桐 欣怡 梓涵 雨彤 语汐 梦瑶 可欣 欣妍 雨晴 紫涵 艺涵 思涵 子萱 晓彤 诗雨 佳怡 雨欣 梦晨 紫萱 沐晨 欣桐 语嫣 雨桐 思佳 雅涵 子涵'.split(' '),
+  rf:'小芳 秀英 玉兰 翠花 淑芬 小红 桂英 淑英 红梅 小燕 翠英 玉英 秀芳 淑珍 巧玲 小凤 翠兰 玉凤 秀梅 淑萍 小荣 桂芳 红英 小云 秀珍 淑琴 小莲 桂珍 翠萍 玉梅'.split(' '),
+  ubp1:['北京市海淀区','北京市朝阳区','北京市西城区','上海市徐汇区','上海市浦东新区','上海市黄浦区','广州市天河区','广州市越秀区','深圳市南山区','深圳市福田区'],
+  ubp2:['成都市武侯区','武汉市洪山区','南京市鼓楼区','杭州市西湖区','西安市雁塔区','重庆市渝中区','天津市南开区','苏州工业园区','郑州市金水区','长沙市岳麓区','合肥市蜀山区','厦门市思明区'],
+  ubp3:['宜昌市西陵区','绵阳市涪城区','桂林市象山区','温州市鹿城区','洛阳市西工区'],
+  rbp:['四川省广安市武胜县','湖南省邵阳市隆回县','贵州省毕节市威宁县','安徽省阜阳市颍上县','河南省周口市沈丘县','广西壮族自治区百色市田阳区','江西省赣州市兴国县','山东省菏泽市单县','湖北省黄冈市红安县','河北省邢台市平乡县','云南省昭通市彝良县','广东省湛江市廉江市','陕西省渭南市大荔县','湖南省永州市道县','安徽省宿州市砀山县','河南省信阳市固始县','四川省凉山彝族自治州越西县','贵州省黔东南州榕江县'],
+  abrTop:['美国·麻省理工学院','美国·斯坦福大学','美国·哈佛大学','英国·牛津大学','美国·哥伦比亚大学'],
+  abrGood:['美国·纽约大学','加拿大·多伦多大学','澳大利亚·国立大学','英国·曼彻斯特大学','新加坡·国立大学','德国·慕尼黑工业大学','日本·东京大学','香港·香港大学','英国·伦敦政治经济学院'],
+  abrNorm:['澳大利亚·悉尼大学','加拿大·不列颠哥伦比亚大学','日本·早稻田大学','英国·利兹大学','马来西亚·马来亚大学','新西兰·奥克兰大学'],
+  majHot:['计算机科学与技术','软件工程','金融学','会计学','临床医学','通信工程','电子信息工程','工商管理','国际经济与贸易','法学'],
+  majSci:['数学与应用数学','物理学','材料科学与工程','机械工程','土木工程','化学工程','统计学','自动化','电气工程'],
+  majArts:['中国语言文学','新闻学','广告学','英语（师范）','历史学','心理学','教育学','社会学'],
+  majVoc:['市场营销','人力资源管理','电子商务','物流管理','护理学','学前教育','旅游管理','会计（专科）'],
+  spR:['家有自住房+投资房（市值300万+）','父母为私营企业主（资产200万+）','父母为体制内干部，退休保障好','来自省会城市中产，有无贷款房'],
+  spM:['城市工薪家庭，有房但有贷款','双方均受过高等教育，共同奋斗','与自己背景相当的小城市家庭'],
+  spP:['同为进城务工，双方无房','农村出身，家无房产，靠租房','家庭有负债，共同承压'],
+};
+
+// Simplified 7-color scheme — easy to distinguish at a glance
+// 1=童年  2/3=求学(普通/重点)  4/5/6=高等教育  7=务工  8=成家  9/10=高薪/自媒体  11=危机  12=离世
+const C={
+  0:'#0a0d12',
+  1:'#2a9d6a',   // 童年 - green
+  2:'#2c72c8',   // 普通求学 - blue
+  3:'#7040d0',   // 重点学校 - purple
+  4:'#18a8e8',   // 大学/高等教育 - sky
+  5:'#18a8e8',   // 研究生 (same family, slightly diff drawn via stroke)
+  6:'#1460b0',   // 出国 - deep blue
+  7:'#d08020',   // 务工/工作 - amber
+  8:'#c03888',   // 成家育儿 - pink
+  9:'#e87820',   // 互联网高薪 - orange (stands out!)
+  10:'#38b050',  // 自媒体 - bright green
+  11:'#d82828',  // 危机/裁员/疾病 - red
+  12:'#303d50'   // 离世 - slate
+};
+const CDIM='#0e1520'; // dimmed row color for filter
+
+const SN=['','童年','普通求学','重点','大学','研究生','出国','务工/工作','成家育儿','互联网','自媒体','危机/裁员','离世'];
+
+function rng(s){let x=s;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296;};}
+function pk(r,a){return a[~~(r()*a.length)];}
+
+function calcFin(p){
+  const {rural,is985,is211,isUg,isPg,isPhd,abroad,major,wc,internet,laidOff,startup,startupFailed,evtHit,married,divorced,hasBoughtHouse,houseValue,loanLeft,hadIll,isMedia,startupLoss,illLoss}=p;
+  let base=rural?2500:3000;
+  if(abroad)base=is985?20000:13000;
+  else if(isPhd)base=is985?13000:10000;
+  else if(isPg)base=is985?12000:7662;
+  else if(is985)base=9088;
+  else if(is211)base=6451;
+  else if(isUg)base=4481;
+  if(major&&(major.includes('计算机')||major.includes('软件')||major.includes('通信')))base*=1.35;
+  if(major&&major.includes('金融')&&(is985||is211))base*=1.20;
+  const wg=GEO[wc];
+  if(wg){if(wg.tier===1)base*=1.42;else if(wg.tier===2)base*=1.18;}
+  if(internet&&!laidOff)base*=2.2;else if(internet&&laidOff)base*=1.1;
+  if(isMedia)base*=1.5;
+  if(startup&&!startupFailed)base*=3.2;
+  if(evtHit.includes(30))base*=0.78;
+  if(evtHit.includes(33))base*=0.88;
+  const sy=abroad?27:isPhd?30:isPg?25:isUg?22:18;
+  const wy=Math.max(0,36-sy),eY=Math.min(wy,5),lY=Math.max(0,wy-5);
+  let sal=base*Math.pow(1.15,eY)*Math.pow(1.07,lY);
+  sal=Math.round(sal/100)*100;
+  const sr=isPhd?.38:is985?.32:is211?.30:isUg?.26:.16;
+  let net=sal*.52*12*sr*wy;
+  if(hasBoughtHouse&&houseValue)net+=houseValue-(loanLeft||0);
+  if(evtHit.includes(25)&&isUg)net-=sal*5;
+  if(startupFailed)net-=(startupLoss||180000);
+  if(hadIll)net-=(illLoss||130000);
+  if(divorced)net*=0.55;
+  net=Math.max(net,-600000);
+  net=Math.round(net/1000)*1000;
+  const ann=sal*12;
+  let wP=net<0?3:net<50000?10:net<150000?25:net<350000?50:net<800000?75:net<3000000?90:net<6000000?95:99;
+  let iP=ann<20000?10:ann<35000?25:ann<51000?50:ann<100000?75:ann<200000?90:ann<400000?95:99;
+  return{sal,net,wP,iP,ann};
+}
+
+function buildPerson(id){
+  const r=rng(id*9973+54321);
+  const rural=r()<.74, male=r()<(rural?.535:.515), only=r()<.55;
+  const name=pk(r,D.sur)+(rural?(male?pk(r,D.rm):pk(r,D.rf)):(male?pk(r,D.um):pk(r,D.uf)));
+  let bp;
+  if(rural)bp=pk(r,D.rbp);
+  else{const t=r();bp=t<.22?pk(r,D.ubp1):t<.6?pk(r,D.ubp2):pk(r,D.ubp3);}
+  const ck=getCityKey(bp,rural), geo=GEO[ck]||GEO['农村_四川'];
+  const tl=new Array(TOTAL).fill(0);
+  let alive=true,diedAge=null;
+  const narr=[],evtHit=[],probChain=[];
+
+  if(r()<(rural?.042:.014)){
+    diedAge=~~(r()*3);for(let i=0;i<TOTAL;i++)tl[i]=i<=diedAge?1:12;
+    return{name,male,rural,only,bp,tl,alive:false,diedAge,edu:'夭折',married:false,hasKid:false,twoKid:false,divorced:false,startup:false,startupFailed:false,abroad:false,is985:false,is211:false,isUg:false,isPg:false,isPhd:false,isGk:false,internet:false,laidOff:false,isMedia:false,hasBoughtHouse:false,houseValue:0,loanLeft:0,houseUnderwater:false,houseDropPct:0,hadIll:false,jumpedRisk:false,wc:'—',company:'—',evtHit:[],probChain,narr:[{yr:1990,age:0,color:C[12],cat:'出生',title:`出生于${bp}（夭折）`,desc:'未能度过婴幼儿期。',prob:`婴幼儿死亡率：农村42‰/城市14‰（卫生部1990年）`}]};
+  }
+
+  const pkp=rural?.05:.25; probChain.push({label:'就读重点小学',p:pkp,cond:'出生地基准'});
+  const kp=r()<pkp;
+  const psN=kp?pk(r,geo.keyPs):pk(r,geo.normPs);
+
+  const pth=rural?(kp?.62:.32):(kp?.88:.65); probChain.push({label:'升入高中',p:pth,cond:`基于${kp?'重点':'普通'}小学初中`});
+  const toH=r()<pth;
+
+  const pkh=toH?(rural?(kp?.35:.12):(kp?.65:.30)):0;
+  if(toH)probChain.push({label:'进入重点高中',p:pkh,cond:'基于初中质量'});
+  const kh=toH&&r()<pkh;
+  const hsN=toH?(kh?pk(r,geo.keyHs):pk(r,geo.normHs)):null;
+
+  const pgk=toH?(rural?(kh?.72:.38):(kh?.88:.58)):0;
+  if(toH)probChain.push({label:'高考录取',p:pgk,cond:`基于${kh?'重点':'普通'}高中`});
+  const isGk=toH&&r()<pgk;
+
+  const pug=isGk?(rural?(kh?.70:.40):(kh?.85:.55)):0;
+  if(isGk)probChain.push({label:'本科（非专科）',p:pug,cond:'基于高考录取'});
+  const isUg=isGk&&r()<pug;
+
+  const p985=isUg?(rural?(kh?.18:.04):(kh?.48:.14)):0;
+  if(isUg)probChain.push({label:'985/211院校',p:p985,cond:`基于本科+${kh?'重点':'普通'}高中`});
+  const is985=isUg&&r()<p985, isTop9=is985&&r()<.30;
+  const is211=!is985&&isUg&&r()<(rural?.08:.22);
+
+  let university=null,major=null;
+  if(isUg){
+    if(isTop9)university=pk(r,geo.top985||['北京大学','清华大学']);
+    else if(is985)university=pk(r,geo.top985||geo.u985||['武汉大学']);
+    else if(is211)university=pk(r,geo.u985||geo.uNorm||['普通211大学']);
+    else university=pk(r,geo.uNorm||['省立大学（二本）']);
+    const mp=r();
+    if(mp<.35)major=pk(r,D.majHot);
+    else if(mp<.55)major=pk(r,D.majSci);
+    else if(mp<.75)major=pk(r,D.majArts);
+    else major=pk(r,D.majVoc);
+  }else if(isGk){university=pk(r,geo.uSpec||['XX职业技术学院']);major=pk(r,D.majVoc);}
+
+  const ppg=isUg?(rural?(is985?.32:.08):(is985?.55:.18)):0;
+  if(isUg)probChain.push({label:'考上研究生',p:ppg,cond:'基于本科院校层次'});
+  const isPg=isUg&&r()<ppg, isPhd=isPg&&r()<(is985?.20:.10);
+  const gradN=isPg?(is985||isTop9?pk(r,['中国科学院大学','北京大学研究生院','清华大学研究生院','复旦大学研究生院','上海交通大学研究生院']):pk(r,['浙江大学研究生院','南京大学研究生院','武汉大学研究生院','华中科技大学研究生院','中国人民大学研究生院'])):null;
+
+  const pab=isUg?(rural?(is985?.04:.003):(is985?.30:.04)):0;
+  if(isUg)probChain.push({label:'出国留学',p:pab,cond:'基于本科层次'});
+  const abroad=isUg&&r()<pab, abroadStay=abroad&&r()<.28;
+  let abroadSch=null;
+  if(abroad){const t=r();abroadSch=is985&&t<.35?pk(r,D.abrTop):t<.55?pk(r,D.abrGood):pk(r,D.abrNorm);}
+
+  const wc=getWorkCity(rural,is985,isPg,isPhd,abroad,abroadStay,ck,r);
+  const wg=GEO[wc]||null;
+
+  const isTechCity=wc&&['北京','上海','深圳','广州','杭州','成都','武汉','南京'].includes(wc);
+  const isTechMaj=major&&(major.includes('计算机')||major.includes('软件')||major.includes('通信')||major.includes('电子'));
+  const pint=isUg&&isTechCity?(isTechMaj?.45:(is985?.28:.15)):0;
+  if(isUg&&isTechCity)probChain.push({label:'加入互联网大厂',p:pint,cond:'基于学历+城市+专业'});
+  const internet=r()<pint;
+  const laidOffAge=internet&&r()<.35?~~(r()*4+28):99;
+  const laidOff=laidOffAge<=35;
+  if(laidOff)evtHit.push(laidOffAge);
+
+  const pmed=isTechCity?(isUg?.015:.008):.003;
+  const isMedia=r()<pmed&&!internet;
+
+  const married=r()<(rural?.82:.60);
+  const marryAge=married?~~(r()*5+(rural?23:27)):99;
+  const upBias=male?1:(isPhd?1.6:is985?1.4:isUg?1.2:.9);
+  const sr=r();
+  let sw=sr<.12*upBias?pk(r,D.spR):sr<.55?pk(r,D.spM):pk(r,D.spP);
+  const hasKid=married&&r()<.88, twoKid=hasKid&&r()<(rural?.50:.28);
+  // divorce: rural ~18%, urban ~28% (民政部 2022 数据)
+  const divorced=married&&r()<(rural?.18:.28);
+  const divAge=divorced?marryAge+~~(r()*8+2):99;
+  const remarried=divorced&&r()<.30, remarryAge=remarried?divAge+~~(r()*5+1):99;
+
+  // ~50% rural / ~60% urban married couples buy within 3yrs of marriage (NBS 2023)
+  const pBuy=rural?0.48:0.58;
+  const buyYr=married&&marryAge<=32&&r()<pBuy?marryAge+~~(r()*3):99;
+  const hasBoughtHouse=buyYr<=35&&buyYr<99;
+  const htier=wg?wg.tier:4, hpeak=wg?wg.peak:4000, h26=wg?wg.p26:hpeak*.65;
+  const hsz=50+~~(r()*50);
+  const houseValue=hasBoughtHouse?h26*hsz:0;
+  const loanLeft=hasBoughtHouse?hpeak*hsz*(.45+r()*.25):0;
+  const houseUnderwater=hasBoughtHouse&&houseValue<loanLeft;
+  const houseDropPct=hasBoughtHouse?Math.round((1-h26/hpeak)*100):0;
+  const jumpedRisk=houseUnderwater&&htier>=3&&r()<.004;
+
+  const tryS=r()<(rural?.10:.18), startup=tryS&&r()<(rural?.06:.09);
+  const startupFailed=startup&&r()<.38;
+  const startupAge=startup?~~(r()*8+(isUg?24:26)):99;
+  const startupFailAge=startupFailed?startupAge+~~(r()*5+2):99;
+
+  // pre-compute random values for calcFin (fixes Math.random bug)
+  const startupLoss=startupFailed?(180000+r()*250000):0;
+
+  const ill1=r()<.04?~~(r()*10+5):-1, ill2=r()<.05?~~(r()*14+20):-1;
+  let hadIll=ill1>0||ill2>0;
+  const illLoss=hadIll?(130000+r()*180000):0;
+
+  if(r()<.04){alive=false;diedAge=~~(r()*14+22);}
+
+  HIST.forEach(ev=>{
+    if(ev.age>=TOTAL)return;
+    const hp=(rural?ev.hR:ev.hU);
+    if(r()<hp){
+      evtHit.push(ev.age);
+      narr.push({yr:1990+ev.age,age:ev.age,color:'#e03030',cat:'历史事件',isEvt:true,title:ev.full,desc:ev.desc,impact:rural?ev.ri:undefined,prob:`命中概率：${rural?'农村':'城市'} ${~~(hp*100)}%`});
+      if(ev.n==='非典'&&r()<.025){alive=false;diedAge=ev.age;}
+      if(ev.n==='新冠三年'&&r()<.015){alive=false;diedAge=ev.age;}
+    }
+  });
+  if(jumpedRisk){alive=false;diedAge=~~(r()*3+30);}
+
+  let edu='未上大学';
+  if(isGk&&!isUg)edu='专科/职校';if(isUg)edu='本科';if(is211)edu='211';
+  if(is985)edu=isTop9?'顶尖985':'985';if(isPg)edu=isPhd?'博士':'研究生';
+  if(abroad)edu=abroadStay?'留学·海外':'留学·回国';
+
+  const company=alive?getCompany(wc,is985,isPg,isUg,major,internet,r):'—';
+
+  // narr nodes
+  narr.push({yr:1990,age:0,color:rural?C[7]:C[2],cat:'出生',title:`出生于${bp}`,
+    desc:`${rural?'农村':'城市'}${male?'男':'女'}孩，${only?'独生子女':'有兄弟姐妹'}。父母${rural?'务农或进城务工，家庭年收入约3000–8000元':'工薪阶层，面临下岗改革不确定性'}。`,
+    prob:`1990年全国城乡比：城市26.23%/农村73.77%（第四次人口普查）`});
+
+  narr.push({yr:1996,age:6,color:kp?C[3]:C[2],cat:`小学（1996年）`,title:`就读${psN}`,
+    desc:kp?`进入重点小学，师资约为普通学校3–5倍，这一步显著提升后续升学条件概率。`:(rural?`复式班或资源极度有限的农村小学，决定了后续教育起点。`:`普通小学，标准义务教育。`),
+    impact:kp?`重点小学→重点初中概率约68%（普通小学仅约22%）`:undefined,
+    prob:`重点小学就读率：城市约25%，农村约5%`});
+
+  if(!toH)
+    narr.push({yr:2005,age:15,color:C[7],cat:'初中毕业（2005年）',title:'初中毕业，进入劳动力市场',
+      desc:`未升高中，外出务工。${rural?'加入民工潮，在工厂或工地体力劳动，月薪约1200–2000元。':'进入职业培训或直接就业，从事服务业或技术工种。'}`,
+      impact:'未升高中→终身收入约为大学毕业者的40%（人力资本研究）',
+      prob:`城市初中升高中率约70%，农村约35%`});
+  else
+    narr.push({yr:2005,age:15,color:kh?C[3]:C[2],cat:`高中（2005年）`,title:`就读${hsN}`,
+      desc:kh?`进入${hsN}，与省内最优秀学生同场竞争。重点高中→985/211的概率是普通高中4–6倍。`:`就读${hsN||'普通高中'}，${rural?'县城寄宿制，全家最大期望。':'普通市立高中。'}`,
+      impact:kh?`重点高中→985/211概率约18–48%；普通高中→985/211仅约4–14%`:undefined,
+      prob:`重点高中比例：城市约35%在校生，农村约15%`});
+
+  if(isGk&&isUg)
+    narr.push({yr:2008,age:18,color:is985?C[3]:C[4],cat:'大学（2008年）',title:`考入${university}，专业：${major}`,
+      desc:`2008年高考（金融危机+北京奥运）。${rural?`成为${bp}少数几个大学生，父母为此借债。`:`离开家乡，进入${university}。`}年学费约5000–8000元。`,
+      impact:is985?`985起薪约9088元/月，比双非本科高59%（中国薪酬网2022）`:`普通本科起薪约4481元/月`,
+      prob:`2008年高考录取率57.3%；同龄人考上大学约20%`});
+  else if(isGk)
+    narr.push({yr:2008,age:18,color:C[2],cat:'大专（2008年）',title:`考入专科：${university}，专业：${major}`,
+      desc:'录取专科，职业技能为主。2008年大专文凭含金量已大幅缩水。',
+      prob:'2008年专科录取占总录取约45%'});
+  else if(toH)
+    narr.push({yr:2008,age:18,color:C[7],cat:'高考落榜（2008年）',title:'高考未录取，进入社会',
+      desc:'金融危机年落榜，进入劳动力市场。',
+      prob:'2008年高考落榜率约43%'});
+
+  if(abroad)
+    narr.push({yr:2012,age:22,color:C[6],cat:'出国留学（2012年）',title:`出国：${abroadSch}`,
+      desc:`赴${abroadSch}。${abroadStay?'学成留在海外工作定居。':'3年后回国，海归背景重新入职场。'}年均费用约25–60万元。`,
+      impact:`出国→回国薪资溢价约20–40%（主要在外资/跨国企业）`,
+      prob:`出国概率：全体约1.8%，985学生约10–30%`});
+
+  if(isPg&&!abroad)
+    narr.push({yr:2012,age:22,color:C[5],cat:`${isPhd?'读博（2012年）':'读研（2012年）'}`,
+      title:`考入${gradN}，攻读${isPhd?'博士':'硕士'}`,
+      desc:`${isPhd?`博士4–6年，约28–30岁毕业，进入高校或科研院所。`:`硕士3年，2015年毕业，起薪约${is985?'1.1万':'7662元'}/月。`}`,
+      impact:`研究生→月薪比同层本科高约71%（非985）至121%（985博士）`,
+      prob:`2012年全国研究生录取约51.7万`});
+
+  if(internet)
+    narr.push({yr:2015,age:25,color:C[9],cat:'互联网（2015–2018）',title:`加入${company}，吃到互联网红利`,
+      desc:`在${wc}加入${company}，年薪约${is985?'25–60万':'15–30万'}。2017–2018年是最后的黄金年代——大厂无限扩张，每年涨薪20%+，996是代价。`,
+      impact:`互联网高薪→净资产积累速度约为传统行业同龄人的3–5倍`,
+      prob:`985计算机毕业生加入互联网大厂概率约45%；2017–2018年互联网中位年薪约32万`});
+
+  if(laidOff&&laidOffAge<=35)
+    narr.push({yr:1990+laidOffAge,age:laidOffAge,color:C[11],cat:'裁员（2019–2022）',title:`${laidOffAge}岁：被${company}裁员`,
+      desc:`互联网寒冬/新冠/双减三重打击，裁员约${~~(r()*20+10)}%。赔偿约${~~(r()*6+3)}个月工资。重新找工作约需${~~(r()*8+3)}个月，新工作薪资下降约${~~(r()*20+15)}%。${laidOffAge>=33?'"35岁危机"提前到来。':''}`,
+      impact:`互联网裁员→33岁+再就业极难，简历石沉大海`,
+      prob:`2019–2022年字节/腾讯/阿里合计裁员约10–20%（媒体统计）`});
+
+  if(isMedia)
+    narr.push({yr:2018,age:28,color:C[10],cat:'自媒体（2018年起）',title:`转型自媒体/直播`,
+      desc:`在${wc}开始做${pk(r,['短视频博主（抖音/快手）','微信公众号','B站UP主','直播带货','知识付费课程'])}。约2年冷启动后月收入约${~~(r()*3+1)}–${~~(r()*5+3)}万。属于极少数成功案例。`,
+      impact:`自媒体成功率约1.5%（中国网络视听节目服务协会）`,prob:''});
+
+  if(married&&marryAge<=35)
+    narr.push({yr:1990+marryAge,age:marryAge,color:C[8],cat:'婚育',title:`${marryAge}岁：结婚${divorced&&divAge<=35?'（后离婚）':''}`,
+      desc:`与${sw}的对象结婚。${hasKid?`育有${twoKid?'二':'一'}孩。`:'选择丁克。'}${divorced&&divAge<=35?`${divAge}岁离婚${remarried&&remarryAge<=35?`，${remarryAge}岁再婚`:''}。主因：${pk(r,['感情破裂','经济压力','三观差异','事业竞争','新冠封控期间爆发矛盾'])}`:''}`,
+      impact:divorced&&divAge<=35?'离婚→净资产分割，通常减少45–55%':'双薪家庭净资产积累约为单身者1.5–2倍',
+      prob:`90后初婚：男29.4岁/女28.0岁（七普）；离婚率约35%（育娲2022）`});
+
+  if(hasBoughtHouse&&buyYr<=35)
+    narr.push({yr:1990+buyYr,age:buyYr,color:C[8],cat:'房产',title:`${buyYr}岁：在${wc}购房${houseUnderwater?'（现已资不抵债）':''}`,
+      desc:`在${wc}购入约${hsz}㎡住宅，当时均价约${Math.round(hpeak/10000*10)/10}万/㎡，总价约${Math.round(hpeak*hsz/10000)}万，首付约30%（父母资助为主），月供约${Math.round(loanLeft*0.0045/100)}元。2026年当前均价约${Math.round(h26/10000*10)/10}万/㎡，较峰值下跌${houseDropPct}%，${houseUnderwater?'贷款余额已超市值，资不抵债。'+(jumpedRisk?'极度绝望之下选择轻生。':'节衣缩食还贷，精神压力极大。'):'资产有所缩水，但未出现负资产。'}`,
+      impact:houseUnderwater?`房产负资产→净资产可能为负，心理冲击巨大`:`房产缩水${houseDropPct}%，约蒸发${Math.round((hpeak-h26)*hsz/10000)}万元财富`,
+      prob:`2021–2024年三四线城市房价平均下跌约30–50%（野村证券/高盛研究）`});
+
+  [[ill1,true],[ill2,false]].forEach(([age,isY])=>{
+    if(age>0&&age<TOTAL&&alive){
+      const dis=isY?pk(r,['白血病','先天性心脏病（手术）','重大交通事故','甲状腺癌（早期）']):pk(r,['恶性肿瘤','重大交通意外','心肌梗死（年轻型）','抑郁症重度发作']);
+      narr.push({yr:1990+age,age,color:C[11],cat:'疾病',title:`${age}岁：确诊${dis}`,
+        desc:`确诊${dis}，治疗费用约${age<20?'10–50万':'20–100万'}元（医保覆盖后自付约30–50%）。`,
+        impact:'重大疾病→家庭净资产减少15–40万，可能导致职业中断',
+        prob:age<36?`35岁以下重大疾病概率约3–5%（国家癌症中心）`:''});
+      hadIll=true;
+      if(r()<(age<20?.28:.16)){alive=false;diedAge=age;}
+    }
+  });
+
+  if(!alive&&diedAge!=null)
+    narr.push({yr:1990+diedAge,age:diedAge,color:C[12],cat:'离世',
+      title:`${diedAge}岁离世${jumpedRisk?'（房贷压垮）':''}`,
+      desc:jumpedRisk?`在${wc}，因房产严重缩水、月供无法承受而轻生。这不是孤例——2023–2024年房产暴雷期间多地有相关报道。`:'',
+      prob:`中国35岁以下死亡率约1.2%（全死因，国家卫健委）`});
+
+  // fill tl
+  for(let age=0;age<TOTAL;age++){
+    if(!alive&&diedAge!=null&&age>diedAge){tl[age]=12;continue;}
+    if(!alive&&diedAge===age){tl[age]=12;continue;}
+    if(age<6)tl[age]=1;
+    else if(age<15)tl[age]=kp?3:2;
+    else if(age<18)tl[age]=!toH?7:(kh?3:2);
+    else if(age<22){
+      if(abroad)tl[age]=6;
+      else if(isUg)tl[age]=is985?3:4;
+      else if(isGk)tl[age]=2;
+      else tl[age]=7;
+    }
+    else if(age<25){
+      if(abroad)tl[age]=6;
+      else if(isPg)tl[age]=5;
+      else if(isUg)tl[age]=4;
+      else tl[age]=7;
+    }
+    else{
+      if(abroad)tl[age]=6;
+      else if(isPhd&&age<30)tl[age]=5;
+      else if(internet&&(!laidOff||age<laidOffAge))tl[age]=9;
+      else if(isMedia)tl[age]=10;
+      else if(startup&&age>=startupAge&&(!startupFailed||age<startupFailAge))tl[age]=9;
+      else if(married&&age>=marryAge)tl[age]=8;
+      else tl[age]=7;
+    }
+    if([ill1,ill2].includes(age)||evtHit.includes(age))tl[age]=11;
+    if(laidOff&&age===laidOffAge)tl[age]=11;
+  }
+
+  narr.sort((a,b)=>a.age-b.age);
+  const fin=calcFin({rural,is985,is211,isUg,isPg,isPhd,abroad,major,wc,internet,laidOff,startup,startupFailed,evtHit,married,divorced,hasBoughtHouse,houseValue,loanLeft,hadIll,isMedia,startupLoss,illLoss});
+  return{name,male,rural,only,bp,wc,company,tl,alive,diedAge,edu,married,hasKid,twoKid,divorced,startup,startupFailed,abroad,abroadStay,is985,is211,isUg,isPg,isPhd,isGk,major,internet,laidOff,isMedia,hasBoughtHouse,houseValue,loanLeft,houseUnderwater,houseDropPct,hadIll,jumpedRisk,evtHit,probChain,narr,fin};
+}
+
+// ── STATE ──
+let persons=[];
+let revealCol=0;
+let animRAF=null;
+let baseSeed=~~(Date.now()%999999999)+10000; // truly random each load
+let currentFilter='all';
+let ctx=null; // cached canvas context
+
+const cvs=document.getElementById('wc');
+
+const filterMatchers={
+  'all':()=>true,
+  'rural':p=>p.rural,
+  'urban':p=>!p.rural,
+  'gk':p=>p.isGk,
+  'ug':p=>p.isUg,
+  'elite':p=>p.is985||p.is211,
+  'pg':p=>p.isPg,
+  'internet':p=>p.internet,
+  'laidoff':p=>p.laidOff,
+  'house':p=>p.hasBoughtHouse,
+  'underwater':p=>p.houseUnderwater,
+  'married':p=>p.married,
+  'divorced':p=>p.divorced,
+  'dead':p=>!p.alive
+};
+
+function getFilterFn(){return filterMatchers[currentFilter]||(()=>true);}
+
+function buildAll(){
+  persons=[];
+  for(let i=0;i<N;i++) persons.push(buildPerson(i*9973+baseSeed));
+  const o={'留学·海外':0,'留学·回国':1,'博士':2,'研究生':3,'顶尖985':4,'985':5,'211':6,'本科':7,'专科/职校':8,'未上大学':9,'夭折':10};
+  persons.sort((a,b)=>(o[a.edu]??6)-(o[b.edu]??6)||a.rural-b.rural);
+}
+
+function initCanvas(){
+  const n=persons.length;
+  const W=cvs.parentElement.clientWidth||900;
+  const H=n*(RH+RG)+12;
+  cvs.width=W; cvs.height=H; cvs.style.height=H+'px';
+  ctx=cvs.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  const cw=(W-LWpx)/TOTAL;
+  // event overlays
+  HIST.forEach(ev=>{
+    if(ev.age>=TOTAL)return;
+    const x=LWpx+ev.age*cw;
+    ctx.fillStyle=ev.col; ctx.fillRect(x,0,Math.max(cw*1.5,2),H);
+    ctx.fillStyle='rgba(200,60,30,.40)'; ctx.fillRect(x,0,1,H);
+  });
+}
+
+function drawColumn(col){
+  if(!ctx)return;
+  const W=cvs.width, cw=(W-LWpx)/TOTAL;
+  const filterFn=getFilterFn();
+  persons.forEach((p,i)=>{
+    const y=i*(RH+RG)+8;
+    const matched=filterFn(p);
+    // name label on col 0
+    if(col===0){
+      ctx.fillStyle=matched?'rgba(130,185,225,.65)':'rgba(35,55,75,.25)';
+      ctx.font='8px Noto Sans SC,sans-serif';
+      ctx.textBaseline='middle';
+      ctx.fillText(p.name.slice(0,3),3,y+RH/2);
+    }
+    const st=p.tl[col];
+    const x=LWpx+col*cw;
+    ctx.fillStyle=matched?(C[st]||'#0a0d12'):CDIM;
+    ctx.fillRect(x,y,Math.max(cw-.5,1),RH);
+  });
+  // event label
+  const hev=HIST.find(h=>h.age===col);
+  if(hev){
+    ctx.fillStyle='rgba(230,80,50,.80)';
+    ctx.font='bold 9px JetBrains Mono,monospace';
+    ctx.textBaseline='top';
+    ctx.fillText(hev.n,LWpx+col*cw+2,2);
+  }
+}
+
+function buildLabels(){
+  const si=document.getElementById('slinner'); si.innerHTML='';
+  const W=cvs.clientWidth||900, cw=(W-LWpx)/TOTAL;
+  STAGES.forEach(st=>{
+    const d=document.createElement('div'); d.className='sl'; d.textContent=st.name;
+    d.style.width=((st.e-st.s)*cw)+'px'; si.appendChild(d);
+  });
+  document.getElementById('slinner').style.left=LWpx+'px';
+}
+
+function updateStats(){
+  const rural=persons.filter(p=>p.rural).length;
+  document.getElementById('bs-all').textContent=N;
+  document.getElementById('bs-rural').textContent=rural;
+  document.getElementById('bs-urban').textContent=N-rural;
+  document.getElementById('bs0').textContent=persons.filter(p=>p.isGk).length;
+  document.getElementById('bs1').textContent=persons.filter(p=>p.isUg).length;
+  document.getElementById('bs2').textContent=persons.filter(p=>p.is985||p.is211).length;
+  document.getElementById('bs3').textContent=persons.filter(p=>p.isPg).length;
+  document.getElementById('bs4').textContent=persons.filter(p=>p.internet).length;
+  document.getElementById('bs5').textContent=persons.filter(p=>p.laidOff).length;
+  document.getElementById('bs6').textContent=persons.filter(p=>p.hasBoughtHouse).length;
+  document.getElementById('bs7').textContent=persons.filter(p=>p.houseUnderwater).length;
+  document.getElementById('bs8').textContent=persons.filter(p=>p.married).length;
+  document.getElementById('bs9').textContent=persons.filter(p=>p.divorced).length;
+  document.getElementById('bs-dead').textContent=persons.filter(p=>!p.alive).length;
+}
+
+const COLS_PER_FRAME=2;
+function animStep(){
+  if(revealCol>=TOTAL){
+    document.getElementById('progress-bar').style.width='100%';
+    document.getElementById('progress-label').textContent='点击任意行查看档案';
+    document.getElementById('rerunBtn').style.display='inline-block';
+    updateStats();
+    return;
+  }
+  for(let c=0;c<COLS_PER_FRAME&&revealCol<TOTAL;c++){
+    drawColumn(revealCol);
+    revealCol++;
+  }
+  const pct=Math.round(revealCol/TOTAL*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=`${1990+revealCol-1}年...`;
+  animRAF=requestAnimationFrame(animStep);
+}
+
+function startReveal(){
+  if(animRAF)cancelAnimationFrame(animRAF);
+  revealCol=0;
+  document.getElementById('rerunBtn').style.display='none';
+  document.getElementById('sp').classList.remove('open');
+  buildAll();
+  initCanvas();
+  buildLabels();
+  updateStats();
+  animRAF=requestAnimationFrame(animStep);
+}
+
+function redrawAll(){
+  if(revealCol<TOTAL)return;
+  initCanvas();
+  for(let c=0;c<TOTAL;c++) drawColumn(c);
+  buildLabels();
+  updateFilterCount();
+}
+
+// Panel
+function showPanel(p){
+  document.getElementById('pName').textContent=p.name;
+  const meta=[
+    `${p.male?'男':'女'} · ${p.rural?'农村':'城市'}出身 · ${p.only?'独生子女':'非独生'}`,
+    `出生地：${p.bp}`,
+    `学历：${p.edu}${p.major?' · '+p.major:''}`,
+    `工作地：${p.wc||'—'} · 就职：${p.company||'—'}`,
+    p.married?`婚育：${p.divorced?'离婚':'已婚'}·${p.hasKid?(p.twoKid?'二孩':'一孩'):'丁克'}`:'婚育：未婚',
+    `状态（2026年）：${p.alive?'在世（36岁）':(p.diedAge+'岁离世'+(p.jumpedRisk?'·房贷压垮':''))}`
+  ];
+  document.getElementById('pMeta').innerHTML=meta.join('<br>');
+
+  const tags=[
+    {s:p.rural,t:'农村',bg:'rgba(88,60,16,.30)',c:'#c09030'},
+    {s:!p.rural,t:'城市',bg:'rgba(26,56,96,.30)',c:'#5898d8'},
+    {s:p.is985,t:'985',bg:'rgba(80,40,160,.30)',c:'#9878e8'},
+    {s:p.isPhd,t:'博士',bg:'rgba(14,140,120,.25)',c:'#30d0b0'},
+    {s:p.abroad&&!p.abroadStay,t:'海归',bg:'rgba(16,80,160,.28)',c:'#4898d0'},
+    {s:p.abroadStay,t:'海外定居',bg:'rgba(10,60,120,.28)',c:'#3880c0'},
+    {s:p.internet&&!p.laidOff,t:'互联网高薪',bg:'rgba(48,120,160,.28)',c:'#68b8e0'},
+    {s:p.laidOff,t:'被裁员',bg:'rgba(160,30,30,.28)',c:'#e06060'},
+    {s:p.isMedia,t:'自媒体',bg:'rgba(30,80,100,.28)',c:'#50b8d0'},
+    {s:p.hasBoughtHouse&&!p.houseUnderwater,t:'有房',bg:'rgba(14,100,60,.28)',c:'#30c878'},
+    {s:p.houseUnderwater,t:'房贷负资产',bg:'rgba(160,20,20,.30)',c:'#e05050'},
+    {s:p.startup&&!p.startupFailed,t:'创业成功',bg:'rgba(160,80,20,.28)',c:'#e09840'},
+    {s:p.startupFailed,t:'创业失败',bg:'rgba(120,20,20,.28)',c:'#d06060'},
+    {s:p.divorced,t:'离婚',bg:'rgba(160,30,90,.28)',c:'#e060a8'},
+    {s:p.jumpedRisk,t:'轻生（房贷）',bg:'rgba(180,10,10,.35)',c:'#ff5050'},
+  ];
+  document.getElementById('pTags').innerHTML=tags.filter(t=>t.s).map(t=>`<span class="ptag" style="background:${t.bg};color:${t.c}">${t.t}</span>`).join('');
+
+  if(p.fin&&p.alive){
+    const f=p.fin;
+    document.getElementById('pFin').innerHTML=`
+    <div class="fin-card">
+      <div class="fin-title">2026年财务状态（36岁）</div>
+      <div class="fin-grid">
+        <div class="fin-item"><div class="fl">月收入（估算）</div><div class="fv">${(f.sal/10000).toFixed(1)}万</div><div class="fr">${f.sal.toLocaleString()}元/月</div></div>
+        <div class="fin-item"><div class="fl">年可支配收入</div><div class="fv">${(f.ann/10000).toFixed(1)}万</div><div class="fr">${f.ann.toLocaleString()}元/年</div></div>
+        <div class="fin-item"><div class="fl">家庭净资产</div><div class="fv" style="color:${f.net<0?'#e05050':'var(--teal)'}">${(f.net/10000).toFixed(1)}万</div><div class="fr">${f.net<0?'负资产':'净资产'}</div></div>
+        <div class="fin-item"><div class="fl">房产状况</div><div class="fv">${p.hasBoughtHouse?(p.houseUnderwater?'负资产':'有房'):'租房/无房'}</div><div class="fr">${p.hasBoughtHouse?`市值约${(p.houseValue/10000).toFixed(0)}万，跌${p.houseDropPct}%`:'无房产'}</div></div>
+      </div>
+      <div class="fin-rank">
+        收入排名：全国城镇前 <span>${100-f.iP}%</span>（中位数参考：5.1万/年 · 国统局2025）<br>
+        财富排名：全国家庭前 <span>${100-f.wP}%</span>（户均净资产98万 · CNBS2026）<br>
+        ${f.wP>=90?'<span style="color:#d09820">超过全国90%家庭，属高财富群体</span>':f.wP<25?'<span style="color:#e06060">低于全国75%家庭</span>':''}
+      </div>
+    </div>`;
+  }else{document.getElementById('pFin').innerHTML='';}
+
+  if(p.probChain&&p.probChain.length>1){
+    document.getElementById('pChain').innerHTML=`
+    <div class="prob-chain">
+      <div class="prob-chain-title">条件概率链（每一步改变后面的概率宇宙）</div>
+      ${p.probChain.map(c=>{const pct=Math.round(c.p*100);return`<div class="pci">
+        <div class="pci-bar"><div class="pci-bar-inner" style="width:${Math.min(pct,100)}%"></div></div>
+        <div class="pci-label"><strong>${c.label}</strong><br>${c.cond}</div>
+        <div class="pci-pct">${pct}%</div>
+      </div>`}).join('')}
+    </div>`;
+  }else{document.getElementById('pChain').innerHTML='';}
+
+  document.getElementById('pTl').innerHTML=p.narr.map((s,i,arr)=>`
+    <div class="tli">
+      <div class="tlleft">
+        <div class="tlyr">${s.yr||''}</div>
+        <div class="tlage">${s.age}岁</div>
+        <div class="tldot" style="background:${s.color}"></div>
+        ${i<arr.length-1?'<div class="tlline"></div>':''}
+      </div>
+      <div class="tlbody">
+        <div class="tlcat">${s.cat||''}</div>
+        <div class="tltitle">${s.isEvt?'⚡ ':''}${s.title}</div>
+        <div class="tldesc">${s.desc}</div>
+        ${s.impact?`<div class="tlimpact">影响：${s.impact}</div>`:''}
+        ${s.prob?`<div class="tlprob">// ${s.prob}</div>`:''}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('sp').classList.add('open');
+}
+
+document.getElementById('clos').onclick=()=>document.getElementById('sp').classList.remove('open');
+
+cvs.addEventListener('click',e=>{
+  if(revealCol<TOTAL)return;
+  const rect=cvs.getBoundingClientRect();
+  const row=~~((e.clientY-rect.top-6)/(RH+RG));
+  if(row>=0&&row<persons.length) showPanel(persons[row]);
+});
+
+const tt=document.getElementById('tt');
+cvs.addEventListener('mousemove',e=>{
+  if(revealCol<TOTAL){tt.style.display='none';return;}
+  const rect=cvs.getBoundingClientRect();
+  const mx=e.clientX-rect.left, my=e.clientY-rect.top;
+  const W=cvs.width, cw=(W-LWpx)/TOTAL;
+  const row=~~((my-6)/(RH+RG)), col=~~((mx-LWpx)/cw);
+  if(row<0||row>=persons.length||col<0||col>=TOTAL){tt.style.display='none';return;}
+  const p=persons[row], hev=HIST.find(h=>h.age===col);
+  tt.innerHTML=`<div class="tn">${p.name} ${p.male?'♂':'♀'}${p.is985?' 🔵':''}${p.isPhd?' 📚':''}${p.internet&&!p.laidOff?' 💻':''}${p.laidOff?' ⚠':''}${p.abroad?' ✈':''}</div>
+    <div class="tr">出身: <span>${p.rural?'农村':'城市'}</span> · <span>${p.edu}</span></div>
+    <div class="tr">就职: <span>${p.company||'—'}</span></div>
+    <div class="tr">${1990+col}年 ${col}岁 · <span>${SN[p.tl[col]]||'—'}</span></div>
+    ${hev?`<div class="tev">⚡ ${hev.n}</div>`:''}
+    ${p.fin&&p.alive?`<div class="tr">月收入: <span>${(p.fin.sal/10000).toFixed(1)}万</span> · 净资产: <span>${(p.fin.net/10000).toFixed(0)}万</span></div>`:''}
+    ${p.houseUnderwater?`<div class="tev">🏠 房贷负资产</div>`:''}
+    ${p.diedAge?`<div class="tr">离世: <span>${p.diedAge}岁${p.jumpedRisk?'（房贷）':''}</span></div>`:''}
+    <div class="hint">点击查看完整档案 →</div>`;
+  tt.style.display='block';
+  tt.style.left=(e.clientX+14)+'px';
+  tt.style.top=(e.clientY-6)+'px';
+});
+cvs.addEventListener('mouseleave',()=>tt.style.display='none');
+
+// Stats cards as filter buttons
+document.querySelectorAll('#bstats .bsc').forEach(card=>{
+  card.addEventListener('click',()=>{
+    document.querySelectorAll('#bstats .bsc').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');
+    currentFilter=card.dataset.filter||'all';
+    if(revealCol>=TOTAL) redrawAll();
+  });
+});
+
+// Rerun button
+document.getElementById('rerunBtn').addEventListener('click',()=>{
+  baseSeed=~~(Date.now()%999999)+10000;
+  startReveal();
+});
+
+// Start button
+document.getElementById('startBtn').addEventListener('click',()=>{
+  const intro=document.getElementById('intro');
+  intro.classList.add('hiding');
+  setTimeout(()=>{
+    intro.style.display='none';
+    startReveal();
+  },600);
+});
+
+window.addEventListener('resize',()=>{
+  if(persons.length>0&&revealCol>=TOTAL){
+    initCanvas();
+    for(let c=0;c<TOTAL;c++) drawColumn(c);
+    buildLabels();
+  }
+});
+</script>
+</body>
+</html>
